@@ -45,7 +45,7 @@ BrowserHive の `hideScrollbars`（`page.addStyleTag`）が capture scripts よ�
 ### `POST /csp/report` ― ブラウザが相手のサイトに伝えたこと
 
 違反のたびに、ページが報告を送る先です。204 を返し、本文は捨てます。確かめるのは
-`/__request-counts` の報告の数です。報告がここへ来るのは capture script がポリシーを破ったときだけなので、
+`/__request-counts` の報告の数です。報告がここへ来るのは頁の中で走らせた物（capture scripts か、BrowserHive が入れるコード）がポリシーを破ったときだけなので、
 同じページの対照で違反がここへ届くと示してあれば、0 は誰も破らなかったことを意味します。
 
 POST だけなので `scenarios` には入れません（`scenarios` の項目は全部 GET できます）。パスと型は

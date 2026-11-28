@@ -30,7 +30,8 @@ export const scenarios = {
   plainHtml: "/plain-html",
   /**
    * The same page under a policy that forbids eval and reports violations to
-   * `CSP_REPORT.path`, so a report in `/__request-counts` means a capture script broke it.
+   * `CSP_REPORT.path`, so a report in `/__request-counts` means something run in
+   * the page (a capture script, or code BrowserHive puts in) broke it.
    */
   cspStrict: "/csp/strict",
   /**

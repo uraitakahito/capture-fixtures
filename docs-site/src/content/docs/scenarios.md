@@ -45,8 +45,8 @@ capture script runs.
 ### `POST /csp/report` — what the browser told the site
 
 Where the page sends a report of each violation. It answers 204 and drops the body: the number of
-reports in `/__request-counts` is the assertion. A report reaches this route only because a capture script
-broke the policy, so 0 means none did, as long as a control on the same page has shown that a
+reports in `/__request-counts` is the assertion. A report reaches this route only because something run in the page (a capture script, or code
+BrowserHive puts in) broke the policy, so 0 means none did, as long as a control on the same page has shown that a
 violation does arrive here.
 
 It is POST only, so it is not in `scenarios`, every entry of which a consumer can GET. The path and
