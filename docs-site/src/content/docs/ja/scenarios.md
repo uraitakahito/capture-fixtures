@@ -36,16 +36,16 @@ const url = `http://${meadowIp}:8080` + scenarios.failsThenSucceeds(2, "retry-bu
 
 中身は `/plain-html` と同じで、
 `content-security-policy: script-src 'self'; report-uri /csp/report` を付けて返します。
-利用側がページの中で走らせるスクリプトのためのページです。`new Function` でコードを作るライブラリは、
+利用側がページの中で走らせる capture scripts のためのページです。`new Function` でコードを作るライブラリは、
 ここでは振る舞いが変わり、そのことが相手のサイトに伝わります。
 
 `script-src` だけを書き、`default-src` は書きません。`default-src` はインラインの style も禁じるので、
-BrowserHive の `hideScrollbars`（`page.addStyleTag`）がスクリプトより先に取り込みを落とします。
+BrowserHive の `hideScrollbars`（`page.addStyleTag`）が capture scripts より先に取り込みを落とします。
 
 ### `POST /csp/report` ― ブラウザが相手のサイトに伝えたこと
 
 違反のたびに、ページが報告を送る先です。204 を返し、本文は捨てます。確かめるのは
-`/__request-counts` の報告の数です。報告がここへ来るのはスクリプトがポリシーを破ったときだけなので、
+`/__request-counts` の報告の数です。報告がここへ来るのは頁の中で走らせた物（capture scripts か、BrowserHive が入れるコード）がポリシーを破ったときだけなので、
 同じページの対照で違反がここへ届くと示してあれば、0 は誰も破らなかったことを意味します。
 
 POST だけなので `scenarios` には入れません（`scenarios` の項目は全部 GET できます）。パスと型は
@@ -93,7 +93,7 @@ HTML は正しく、エラーも無く、ただリプレイ時に画像が 404 �
 :::caution[`IntersectionObserver` に「直さない」でください]
 実物のフィードは observer で追加します。ここが `scroll` ハンドラなのは**意図的**です。
 
-`autoscroll` のスクリプト（[capture-scripts](https://github.com/uraitakahito/capture-scripts)）は「スクロールして 250ms 待ち、`scrollY` が動いて
+Capture script の `autoscroll`（[capture-scripts](https://github.com/uraitakahito/capture-scripts)）は「スクロールして 250ms 待ち、`scrollY` が動いて
 いなければ底」と判定します。`scroll` ハンドラはスクロールと**同期**で走るので、
 判定までに必ず伸びています。observer のコールバックは**非同期**で、
 遅れた 1 回が「底に着いた」という誤った報告を生みます。
@@ -126,8 +126,8 @@ HTML は正しく、エラーも無く、ただリプレイ時に画像が 404 �
 
 1280px・DPR 1 のキャプチャは、要素ごとにちょうど 1 つの候補しか選びません。
 残りは一度も要求されないので、**Retina でリプレイすると欠けている** ―
-[capture-scripts](https://github.com/uraitakahito/capture-scripts) の `autofetch` スクリプトが防ごうとしているのはこの失敗です。
-このページができるまで、そのスクリプトには働きかける対象がありませんでした。
+[capture-scripts](https://github.com/uraitakahito/capture-scripts) の capture script `autofetch` が防ごうとしているのはこの失敗です。
+このページができるまで、その capture script には働きかける対象がありませんでした。
 試験は画像を 1 枚も持たない `/plain-html` に対して走っており、
 「autofetch が走った」ことしか主張できませんでした。
 
@@ -616,7 +616,7 @@ URL ではなく文書のメディア型で決める方針のためのもの。
 このページ自身は印を持たない。
 
 ユーザー操作の印（user gesture）の無いページの求めは、ブラウザが断る。だから、このページは自分だけでは何も開かない。
-消費者がページの中でスクリプトを印つきで評価すると、ページは印を受け取り、次の求めが通る。
+消費者がページの中で capture script を印つきで評価すると、ページは印を受け取り、次の求めが通る。
 ページが求め続けるのは、消費者が何かをした後に、どれか 1 回の求めが当たるようにするため。
 どの仕方でも同じ URL に向かうので、どの仕方で開いても、要求ログの言うことは同じになる。`/marked/page/<name>` を要求するのは、読み込みを許されたウィンドウだけ。
 
@@ -928,7 +928,7 @@ BrowserHive の窓では、`width-l-1x`・`height-tall-1x`・`js-1x`・`jsheight
 使うのは次の 2 つです（CAPTURE-147）。
 
 - **BrowserHive の、子のフレームごとの文書の写し。** 描かれたときの文書を残す取り込みは、`<frame>` の中の文書まで見つけなければなりません。一番上の文書だけを写すと、空の frameset が残ります。
-- **[capture-scripts](https://github.com/uraitakahito/capture-scripts) の `face-mustache` スクリプト。** 取り込みのページで走り、写真を見つけるには右の枠の中まで入らなければなりません。
+- **[capture-scripts](https://github.com/uraitakahito/capture-scripts) の capture script `face-mustache`。** 取り込みのページで走り、写真を見つけるには右の枠の中まで入らなければなりません。
 
 | パス | 中身 |
 |---|---|

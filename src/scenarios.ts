@@ -30,7 +30,8 @@ export const scenarios = {
   plainHtml: "/plain-html",
   /**
    * The same page under a policy that forbids eval and reports violations to
-   * `CSP_REPORT.path`, so a report in `/__request-counts` means a script broke it.
+   * `CSP_REPORT.path`, so a report in `/__request-counts` means something run in
+   * the page (a capture script, or code BrowserHive puts in) broke it.
    */
   cspStrict: "/csp/strict",
   /**
@@ -55,7 +56,7 @@ export const scenarios = {
    * Image variants a 1280px / DPR 1 capture never requests on its own —
    * `srcset`, `<picture><source>`, `data-srcset` and `poster`.
    *
-   * Exercises the `autofetch` script (capture-scripts): without it only the
+   * Exercises the capture script `autofetch` (capture-scripts): without it only the
    * control image (`hero.svg`) arrives, because the browser picks one candidate
    * per element.
    */
@@ -411,8 +412,8 @@ export const scenarios = {
    * (one of `MARKED_WINDOW_WAYS`; default `open`). Carries no token itself.
    *
    * A browser refuses a window asked for without a user gesture, so on its own
-   * this page opens nothing. A consumer that evaluates script in the page with
-   * a gesture hands it one, and the next ask succeeds. The page keeps asking so
+   * this page opens nothing. A consumer that evaluates a capture script in the page
+   * with a gesture hands it one, and the next ask succeeds. The page keeps asking so
    * that one ask lands after whatever the consumer did. Whether a window opened
    * shows in the request log: `/marked/page/<name>?tag=<tag>` is requested
    * only by a window that was allowed to load it.
@@ -634,7 +635,7 @@ export const scenarios = {
    * `<frameset>`, with {@link scenarios.portraitMenu} in the left frame
    * (`name="left"`) and {@link scenarios.portraitTop} in the right one
    * (`name="right"`). For a capture that copies each child frame's document,
-   * and for a script that finds the face in the photograph. Every reference is
+   * and for a capture script that finds the face in the photograph. Every reference is
    * relative; `/portrait` redirects (301) here.
    */
   portraitIndex: "/portrait/",

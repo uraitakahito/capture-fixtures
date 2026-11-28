@@ -34,19 +34,19 @@ answers "is the pipeline broken, or is this scenario doing its job?".
 ### `/csp/strict` — a page whose policy forbids eval
 
 The same page as `/plain-html`, sent with
-`content-security-policy: script-src 'self'; report-uri /csp/report`. It exists for a script a
+`content-security-policy: script-src 'self'; report-uri /csp/report`. It exists for a capture script a
 consumer runs in the page: a library that compiles code with `new Function` behaves differently
 here, and the site it runs on hears about it.
 
 The policy sets `script-src` and no `default-src`. A `default-src` would also forbid inline styles,
 and BrowserHive's `hideScrollbars` (`page.addStyleTag`) would then fail the capture before the
-script runs.
+capture script runs.
 
 ### `POST /csp/report` — what the browser told the site
 
 Where the page sends a report of each violation. It answers 204 and drops the body: the number of
-reports in `/__request-counts` is the assertion. A report reaches this route only because a script
-broke the policy, so 0 means none did, as long as a control on the same page has shown that a
+reports in `/__request-counts` is the assertion. A report reaches this route only because something run in the page (a capture script, or code
+BrowserHive puts in) broke the policy, so 0 means none did, as long as a control on the same page has shown that a
 violation does arrive here.
 
 It is POST only, so it is not in `scenarios`, every entry of which a consumer can GET. The path and
@@ -95,7 +95,7 @@ website.
 :::caution[Do not "fix" this to use `IntersectionObserver`]
 Real feeds append with an observer. The `scroll` handler here is deliberate.
 
-The `autoscroll` script ([capture-scripts](https://github.com/uraitakahito/capture-scripts)) decides it has reached the end by scrolling, waiting
+The capture script `autoscroll` ([capture-scripts](https://github.com/uraitakahito/capture-scripts)) decides it has reached the end by scrolling, waiting
 250ms, and checking whether `scrollY` moved. A `scroll` handler runs
 synchronously with the scroll, so the page has always grown by then. An
 observer callback is asynchronous, and one late callback produces a false
@@ -133,8 +133,8 @@ capture viewport: an `<img srcset>` with 1x/2x/3x, a `<picture>` whose
 
 A capture at 1280px and DPR 1 picks exactly one candidate per element. The
 others are never requested, so a Retina replay finds them missing — the failure
-the `autofetch` script ([capture-scripts](https://github.com/uraitakahito/capture-scripts)) exists to prevent. Before this page, that
-script had nothing to act on: its test ran against `/plain-html`, which has
+the capture script `autofetch` ([capture-scripts](https://github.com/uraitakahito/capture-scripts)) exists to prevent. Before this page, that
+capture script had nothing to act on: its test ran against `/plain-html`, which has
 no images, and could only assert that autofetch had run.
 
 `hero.svg` is the control. The browser requests it unprompted, so a run where
@@ -656,7 +656,7 @@ ms (default 250), `times` times (default 20), by `way`. The ways are the four of
 turns into a new tab). It carries no token itself.
 
 A browser refuses a window asked for without a user gesture, so on its own this
-page opens nothing. A consumer that evaluates script in the page with a gesture
+page opens nothing. A consumer that evaluates a capture script in the page with a gesture
 hands it one, and the next ask succeeds. The page keeps asking so that one ask
 lands after whatever the consumer did. Every way leads to the same URL, so the
 request log says the same thing whichever way opened it: `/marked/page/<name>`
@@ -1048,7 +1048,7 @@ frame shows a photograph of a face. Two things use it (CAPTURE-147):
 - **BrowserHive's copy of each child frame.** A capture that keeps the document
   as it was drawn has to find the documents inside `<frame>`; copying only the
   top one keeps an empty frameset.
-- **The `face-mustache` script in
+- **The capture script `face-mustache` in
   [capture-scripts](https://github.com/uraitakahito/capture-scripts)**, run in
   the capture's page. It has to reach into the right-hand frame to find the
   photograph.
