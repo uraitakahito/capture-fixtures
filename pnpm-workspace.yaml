@@ -30,15 +30,6 @@ allowBuilds:
 # 差分も事故も小さい。
 enablePrePostScripts: true
 
-# 親の範囲を越えて上げる依存。1 件ごとに、なぜ越えるかと、外す条件を書く。
-overrides:
-  # glob: GHSA-3g3m-2fjr-6pw4 (AbortSignal で止めた後も走査が続く) の修正は 14.0.2 からで、13 系には
-  # 無い。@fastify/static は最新の 10.1.8 も glob ^13 を要求する。@fastify/static が glob を呼ぶのは
-  # wildcard: false のときだけで、capture-fixtures は既定 (true) のまま登録している。14 は minimatch 11 を
-  # 連れてくるので、実行時の木の minimatch (GHSA-g3hv-75wg-m249) もこれで消える。
-  # 外す条件: @fastify/static が glob ^14 を要求する版を出したとき。
-  "@fastify/static>glob": "^14.0.2"
-
 # audit から外す勧告。外すのは、上流が修正版を受け取れず、override でも越えられないものだけ。
 # 1 件ごとに、なぜ越えられないかと、外す条件を書く。
 auditConfig:
