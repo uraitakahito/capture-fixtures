@@ -43,15 +43,6 @@ overrides:
 # 1 件ごとに、なぜ越えられないかと、外す条件を書く。
 auditConfig:
   ignoreGhsas:
-    # minimatch: globparts の増幅による DoS。修正は 11.0.1 (2026-10-27) からで、10 系には無い。
-    # 11 は名前付きの書き出し makeRe をやめたので、override で 11 にすると eslint-plugin-import-x が
-    # 読み込みで落ちる (実測。lint が "does not provide an export named 'makeRe'" で止まる)。
-    # eslint 10.14・@eslint/config-array 0.23・@typescript-eslint/typescript-estree 8.72・import-x 4.17 の
-    # 最新版がどれも ^10 を要求する。残る minimatch 10 は lint の道具の中だけで、読むパターンは eslint の
-    # 設定と lint の対象 (この repo の物) だけ。実行時の木 (@fastify/static の下) は上の glob の override で
-    # minimatch 11 になっている (`pnpm audit --prod` はこの行が無くても 0)。
-    # 外す条件: これらの親が ^11 を要求する版を出したとき (そのとき update で直る)。
-    - GHSA-g3hv-75wg-m249
     # picomatch: 単一の枝を繰り返す extglob (`+(*)` など) の ReDoS (high)。
     # 勧告の範囲は <= 4.0.7 で 2 系も含み、直った版はまだ無い (2026-11-18 の時点で npm の
     # 最新は 4.0.7。直しの PR は micromatch/picomatch の #265〜#273 で未 merge)。上げる先が
