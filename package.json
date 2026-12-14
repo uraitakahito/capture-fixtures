@@ -44,8 +44,8 @@
   "author": "Takahito Urai",
   "license": "The Unlicense",
   "dependencies": {
-    "@fastify/static": "^10.1.11",
-    "fastify": "^5.12.8"
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.9"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
