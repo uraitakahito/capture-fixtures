@@ -1,25 +1,25 @@
 # capture-fixtures
 
-A shared Fastify **fixture-origin** — the synthetic internet that Chrome visits
-in [BrowserHive](https://github.com/uraitakahito/browserhive) and
-[capture-ledger](https://github.com/uraitakahito/capture-ledger) integration tests. It controls
-content, HTTP status, latency, per-key retry state, and request counts, so a
-test can reproduce a timeout, a redirect chain, a lazy-loaded image or a flaky
-origin on demand instead of hoping a real website obliges.
+[BrowserHive](https://github.com/uraitakahito/browserhive) と
+[capture-ledger](https://github.com/uraitakahito/capture-ledger) の統合テストで
+Chrome が訪れる「合成インターネット」― 両者が共有する Fastify の**フィクスチャオリジン**です。
+コンテンツ、HTTP ステータス、遅延、キーごとのリトライ状態、リクエスト数を制御できるので、
+タイムアウト、リダイレクトの連鎖、遅延読み込みの画像、不安定なオリジンを、
+実在のサイトがたまたまそう振る舞ってくれるのを期待する代わりに、テストが必要なときに再現できます。
 
-## Documentation
+## ドキュメント
 
-Everything — quickstart (library and container), every scenario and the failure
-it reproduces, and development — lives on the docs site:
+クイックスタート（ライブラリとコンテナ）、全シナリオとそれぞれが再現する失敗、開発 ―
+すべてドキュメントサイトにあります。
 
-- **English** — <https://uraitakahito.github.io/capture-fixtures/>
-- **日本語** — <https://uraitakahito.github.io/capture-fixtures/ja/>
+- **English** ― <https://uraitakahito.github.io/capture-fixtures/>
+- **日本語** ― <https://uraitakahito.github.io/capture-fixtures/ja/>
 
-## Related Projects
+## 関連プロジェクト
 
-- [BrowserHive](https://github.com/uraitakahito/browserhive) — a web-capture server; capture-fixtures is what its E2E suite captures against (git submodule).
-- [capture-ledger](https://github.com/uraitakahito/capture-ledger) — reads URLs from Postgres and drives BrowserHive; capture-fixtures is the site its development stack captures (git submodule, profile `capture-fixtures`).
+- [BrowserHive](https://github.com/uraitakahito/browserhive) ― Web キャプチャサーバ。capture-fixtures は、その E2E スイートがキャプチャする相手です（git submodule）。
+- [capture-ledger](https://github.com/uraitakahito/capture-ledger) ― Postgres から URL を読み、BrowserHive を駆動します。capture-fixtures は、その開発スタックがキャプチャするサイトです（git submodule、profile `capture-fixtures`）。
 
-## License
+## ライセンス
 
-[Unlicense](./LICENSE).
+[Unlicense](./LICENSE)。
