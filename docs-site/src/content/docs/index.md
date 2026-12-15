@@ -47,8 +47,7 @@ returns the status code. That is deliberate — stubbing at the network layer
 would skip Chrome's own behaviour, which is exactly what these tests are about.
 
 It is also **test-only**. `/__request-counts` and `/__reset` expose and mutate in-memory
-state with no authentication whatsoever. Never run capture-fixtures where it can be
-reached from outside the test network.
+state with no authentication whatsoever.
 
 ## Where to go next
 
